@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.daggerHilt)
+    alias(libs.plugins.junit5)
 }
 
 android {
@@ -56,4 +59,51 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    //Dagger hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+    //Dagger hilt navigation compose
+    implementation(libs.hilt.navigation.compose)
+    ksp(libs.androidx.hilt.compiler)
+    //Lifecycle runtime compose
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    //Viewmodel
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    //Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+    //Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+    //Room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    /*
+        Testing dependencies
+    */
+    /* Unit test */
+    //Junit jupiter
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.jupiter.runtime)
+    testImplementation(libs.junit.jupiter.params)
+    //Coroutines
+    testImplementation(libs.kotlin.coroutines.test)
+    //AssertK
+    testImplementation(libs.assertK)
+    //Turbine
+    testImplementation(libs.turbine)
+    //MockK
+    testImplementation(libs.mockK)
+    //Http Mock Web Server
+    testImplementation(libs.mock.web.server)
+    /* Instrumented test */
+    //Dagger hilt
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.android.compiler)
+    //MockK
+    androidTestImplementation(libs.mockK.android)
+    //Http Mock Web Server
+    androidTestImplementation(libs.mock.web.server)
 }
