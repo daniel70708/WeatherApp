@@ -19,7 +19,6 @@ data class WeatherDto(
         return Weather(
             description = description,
             iconId = iconId,
-            weatherId = weatherId,
             type = type
         )
     }
