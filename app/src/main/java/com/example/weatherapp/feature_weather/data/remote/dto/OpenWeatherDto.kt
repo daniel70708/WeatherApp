@@ -1,6 +1,7 @@
 package com.example.weatherapp.feature_weather.data.remote.dto
 
 import com.example.weatherapp.feature_weather.domain.model.OpenWeather
+import com.example.weatherapp.feature_weather.domain.model.Rain
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -31,7 +32,11 @@ data class OpenWeatherDto(
     @SerialName(value = "weather")
     val weather: List<WeatherDto>,
     @SerialName(value = "wind")
-    val wind: WindDto
+    val wind: WindDto,
+    @SerialName(value = "rain")
+    val rain: RainDto?,
+    @SerialName(value = "snow")
+    val snow: SnowDto?
 ){
     fun toOpenWeather(): OpenWeather {
         return OpenWeather(
@@ -43,7 +48,9 @@ data class OpenWeatherDto(
             naturalFeatures = naturalFeatures.toNaturalFeatures(),
             timeZone = timeZone,
             weather = weather.map { it.toWeather() },
-            wind = wind.toWind()
+            wind = wind.toWind(),
+            rain = rain?.toRain(),
+            snow = snow?.toSnow()
         )
     }
 }

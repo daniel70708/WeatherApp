@@ -9,5 +9,7 @@ data class OpenWeather(
     val naturalFeatures: NaturalFeatures,
     val timeZone: Int,
     val weather: List<Weather>,
-    val wind: Wind
+    val wind: Wind,
+    val rain: Rain?,
+    val snow: Snow?
 )
